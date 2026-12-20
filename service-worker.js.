@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "elyak-every-day-v1";
+const CACHE_NAME = "elyak-every-day-v4";
 
 const FILES = [
   "./",
@@ -8,16 +8,13 @@ const FILES = [
   "./icon.svg"
 ];
 
-// تثبيت الملفات وحفظها للعمل دون اتصال
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES);
-    })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))
   );
+  self.skipWaiting();
 });
 
-// تنظيف النسخ القديمة
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -28,15 +25,29 @@ self.addEventListener("activate", event => {
       )
     )
   );
+  self.clients.claim();
 });
 
-// تقديم الملفات المحفوظة عند توفرها
 self.addEventListener("fetch", event => {
-  if (event.request.method === "GET") {
+  if (event.request.method !== "GET") return;
+
+  if (event.request.mode === "navigate") {
     event.respondWith(
-      caches.match(event.request).then(response => {
-        return response || fetch(event.request);
-      })
+      fetch(event.request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache =>
+            cache.put("./", copy)
+          );
+          return response;
+        })
+        .catch(() => caches.match("./"))
+    );
+  } else {
+    event.respondWith(
+      caches.match(event.request).then(
+        cached => cached || fetch(event.request)
+      )
     );
   }
 });
