@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19232b">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>إليك… كل يوم ❤️</title>
+<style>
+:root{--bg:#f7f3ef;--ink:#28343b;--muted:#718087;--accent:#b66b76;--card:#fff;--gold:#d7b879}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f8f1ed,#edf2f0);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:560px;margin:auto;padding:26px 18px 40px}
+header{text-align:center;padding:24px 8px 18px}
+.mark{width:64px;height:64px;border-radius:22px;background:#24343d;color:#f4d9d5;display:grid;place-items:center;font-size:30px;margin:0 auto 16px;box-shadow:0 8px 24px #24343d22}
+h1{font-size:29px;margin:0 0 7px;font-weight:750} .en{direction:ltr;font-size:11px;letter-spacing:3px;color:var(--muted)}
+.sub{color:var(--muted);line-height:1.9;margin:18px auto 0;max-width:360px}
+.card{background:var(--card);border:1px solid #eadfd9;border-radius:26px;padding:25px 21px;box-shadow:0 14px 36px #5a4a4010;margin-top:18px}
+.eyebrow{text-align:center;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.5px}
+.message{font-size:21px;line-height:2;text-align:center;margin:18px 0 10px;white-space:pre-line}
+.ref{text-align:center;color:var(--muted);font-size:13px;min-height:20px}
+.actions{display:grid;gap:10px;margin-top:20px}
+button{border:0;border-radius:15px;padding:14px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:#293a43;color:white}.secondary{background:#f4e9e6;color:#80545b}
+.note{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin:18px 8px}
+footer{text-align:center;color:#879197;font-size:12px;margin-top:25px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark">♥</div>
+ <h1>إليك… كل يوم ❤️</h1>
+ <div class="en">TO YOU, EVERY DAY</div>
+ <p class="sub">بعض الهدايا لا تُفتح مرة واحدة، بل تُفتح كل يوم لتذكّرك أنك شخص لا يتكرر.</p>
+</header>
+<section class="card" aria-live="polite">
+ <div class="eyebrow" id="dayLabel">رسالة اليوم</div>
+ <div class="message" id="message">هناك كلمات صغيرة قد تصنع فرقاً كبيراً… أتمنى أن يحمل يومك سبباً جديداً للابتسام، وأن ترى في نفسك دائماً القوة التي يراها فيك من يتمنى لك الخير.</div>
+ <div class="ref" id="reference"></div>
+ <div class="actions">
+  <button class="primary" id="todayBtn">رسالة اليوم</button>
+  <button class="secondary" id="previewBtn">معاينة الرسالة الأولى</button>
+ </div>
+</section>
+<p class="note" id="status">تبدأ الرحلة في 20 ديسمبر 2026 عند الساعة 08:00 صباحاً، وفق توقيت جهازك.</p>
+<footer>صُنعت بمحبة لتكون لحظة لطيفة في كل يوم.</footer>
+</main>
+<script>
+const start = new Date(2026,11,20,8,0,0,0);
+const messages = [
+["هناك كلمات صغيرة قد تصنع فرقاً كبيراً… أتمنى أن يحمل يومك سبباً جديداً للابتسام، وأن ترى في نفسك دائماً القوة التي يراها فيك من يتمنى لك الخير.",""],
+["لا تقلّل من قيمة الخطوات الهادئة؛ فالأشياء العظيمة تُبنى غالباً بصبر لا يراه أحد.",""],
+["خذ اليوم كما يأتي، وافعل ما تستطيع بإخلاص. ليس مطلوباً منك أن تكون مثالياً كي تكون رائعاً.",""],
+["اللهم افتح له أبواب الخير، ويسّر له أمره، واملأ قلبه طمأنينةً ونوراً.","دعاء"],
+["أحياناً يكون الإنجاز الحقيقي أن تواصل رغم التعب، وأن تمنح نفسك فرصة أخرى.",""],
+["ابتسم؛ فالحياة لا تحتاج دائماً إلى سبب كبير كي تمنحنا لحظة جميلة.",""],
+["كل مهارة تتقنها اليوم هي باب جديد قد يفتح لك غداً. استمر في التعلّم.",""],
+["ما الشيء الصغير الذي جعلك ممتناً اليوم؟ احتفظ به في قلبك، فالنعم تكبر حين نلاحظها.","لحظة امتنان"],
+["لا تجعل تأخر بعض الأمنيات يقنعك بأن الطريق مغلق؛ لكل شيء وقته، ولكل ساعٍ نصيبه من الثمر.",""],
+["اللهم ارزقه راحة البال، وبركة الوقت، وسعة الرزق، وحسن التوفيق.","دعاء"],
+["القوة ليست في ألا تتعب، بل في أن تعرف متى تستريح ثم تعود بخطوة ثابتة.",""],
+["تحدّيك اليوم: تعلّم شيئاً جديداً ولو خلال عشر دقائق. المعرفة الصغيرة تتراكم.","تحدٍّ"],
+["عامل نفسك بالرفق نفسه الذي تمنحه لشخص عزيز عليك. أنت أيضاً تستحق اللطف.",""],
+["لا تقارن بدايتك بمنتصف طريق شخص آخر. ركّز على تقدمك أنت.",""],
+["من الأشياء الجميلة أن تكون سبباً في ابتسامة إنسان، ولو بكلمة طيبة.",""],
+["اللهم اجعل يومه خفيفاً، وقلبه مطمئناً، وخطاه مباركة.","دعاء"],
+["حين تتعقد الأمور، رتّب أولوياتك وابدأ بأبسط خطوة ممكنة.",""],
+["ما أكثر شيء تحب أن تتقنه خلال هذا الشهر؟ ضع له خطوة صغيرة اليوم.","سؤال اليوم"],
+["لا بأس أن تغيّر خطتك؛ المهم ألا تتخلى عن الأمل في الوصول إلى ما ينفعك.",""],
+["امنح نفسك استراحة قصيرة، اشرب الماء، وخذ نفساً عميقاً. العناية بالنفس ليست ترفاً.","استراحة"],
+["النجاح لا يأتي دائماً بصوت عالٍ؛ أحياناً يكون عادة جيدة تكررها كل يوم.",""],
+["اللهم اجعل له من كل ضيق مخرجاً، ومن كل هم فرجاً، وارزقه من حيث لا يحتسب.","دعاء"],
+["فكرة لطيفة: اكتب ثلاثة أشياء تريد إنجازها، ثم ابدأ بالأهم دون أن تشتت نفسك.",""],
+["لا تستهن بأثر الكلمة الطيبة؛ فقد تصل إلى قلب إنسان في وقت يحتاجها فيه.",""],
+["لغز اليوم: ما الشيء الذي كلما أخذت منه كبر؟","الحفرة."],
+["خصص اليوم وقتاً لشيء تحبه، حتى لو كان بسيطاً. التوازن يصنع أياماً أجمل.",""],
+["ثق أن الاجتهاد الصادق لا يضيع، حتى إن تأخرت النتائج عن الموعد الذي رسمته.",""],
+["اللهم ألبسه ثوب الصحة والعافية، ووفقه لما تحب وترضى.","دعاء"],
+["لا تنتظر الظروف المثالية لتبدأ؛ ابدأ بما لديك، وحسّن الطريق أثناء السير.",""],
+["نكتة خفيفة: لماذا ذهب القلم إلى الطبيب؟ لأنه شعر أن رأسه يابس!","ابتسامة"]
+];
+function render(index, preview=false){
+ const m=messages[index] || messages[index % messages.length];
+ document.getElementById('dayLabel').textContent = preview ? "معاينة الرسالة الأولى" : `رسالة اليوم · اليوم ${index+1}`;
+ document.getElementById('message').textContent=m[0];
+ document.getElementById('reference').textContent=m[1] || "";
+}
+function currentIndex(){
+ const now=new Date();
+ if(now<start) return -1;
+ return Math.floor((now-start)/86400000);
+}
+function showToday(){
+ const i=currentIndex();
+ if(i<0){
+  document.getElementById('dayLabel').textContent="الرحلة لم تبدأ بعد";
+  document.getElementById('message').textContent="ستفتح الرسالة الأولى عند الساعة 08:00 صباحاً في 20 ديسمبر 2026. يمكنك معاينتها الآن من الزر أدناه.";
+  document.getElementById('reference').textContent="";
+  return;
+ }
+ render(i,false);
+}
+document.getElementById('todayBtn').addEventListener('click',showToday);
+document.getElementById('previewBtn').addEventListener('click',()=>render(0,true));
+showToday();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+</body></html>
