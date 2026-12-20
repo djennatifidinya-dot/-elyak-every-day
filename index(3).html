@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee4">
+<meta name="description" content="مساحة صغيرة من الإلهام والتشجيع والابتسامة، كل يوم.">
+<title>إليك… كل يوم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+ --cream:#f4eee4;--paper:#fffaf2;--sage:#344b3b;--sage2:#61745c;
+ --gold:#b68a45;--goldlight:#e4c995;--ink:#252f29;--muted:#817b70;
+ --line:#e7dccb;--shadow:0 18px 45px #29372c16;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2ece2;color:var(--ink);font-family:"Georgia",Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:560px;margin:auto;min-height:100vh;padding:18px 17px 108px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 1px 20px}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1px;color:#263b30}
+.brand small{display:block;font-family:Tahoma,Arial,sans-serif;font-size:11px;letter-spacing:0;color:#8b806f;font-weight:400;margin-top:7px}
+.iconbtn{border:1px solid #e5d8c4;background:#fbf6ed;color:var(--sage);border-radius:50%;width:43px;height:43px;font-size:18px;box-shadow:0 5px 14px #3c49351a}
+.hero{
+ background:
+ radial-gradient(ellipse at 85% 12%,#ffffff8c 0,transparent 34%),
+ linear-gradient(145deg,#fdf8ef 0%,#eee3d0 58%,#e5d7bd 100%);
+ border:1px solid #e4d5bd;border-radius:30px;padding:25px 22px 22px;
+ box-shadow:var(--shadow);position:relative;overflow:hidden;isolation:isolate;
+}
+.hero:before{content:"";position:absolute;z-index:-1;inset:auto -55px -95px auto;width:260px;height:260px;border:1px solid #c6a66d66;border-radius:50%;box-shadow:0 0 0 18px #c6a66d12,0 0 0 38px #c6a66d0d}
+.hero:after{content:"✦";position:absolute;left:22px;top:17px;color:#bd9657;font-size:24px}
+.eyebrow{color:#a77d3e;font-size:11px;font-weight:bold;letter-spacing:1.8px}
+.hero h1{font-size:29px;line-height:1.55;margin:12px 0 7px;color:#304737;max-width:360px}
+.hero p{line-height:2;color:#756e61;margin:0;max-width:350px;font-family:Tahoma,Arial,sans-serif;font-size:13px}
+.giftrow{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:17px;border-top:1px solid #cdbb9b80}
+.gift{width:94px;height:94px;flex:0 0 94px;border-radius:27px;background:linear-gradient(145deg,#e7d7b9,#c8b185);display:grid;place-items:center;font-size:43px;box-shadow:inset 0 2px 7px #fff9,0 12px 25px #6d59301f;border:1px solid #f9f0dd}
+.gifttext{font-size:13px;color:#4e604d;line-height:2;font-family:Tahoma,Arial,sans-serif}
+.card{background:linear-gradient(145deg,#fffdf8,#f8f1e6);border:1px solid #e6dac8;border-radius:24px;padding:19px;margin-top:16px;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2{font-size:18px;margin:0;color:#344b3b}
+.muted{color:var(--muted);font-size:12px;line-height:2;font-family:Tahoma,Arial,sans-serif}
+.datepill{background:#e8eee4;color:#435c43;border:1px solid #d5dfcf;border-radius:30px;padding:7px 12px;font-size:10px;white-space:nowrap;font-family:Tahoma,Arial,sans-serif}
+.primary{border:1px solid #6f825f;border-radius:15px;padding:14px 18px;background:linear-gradient(125deg,#667d5c,#344d3b);color:#fffaf0;font-weight:bold;box-shadow:0 8px 18px #405a4030;font-family:Tahoma,Arial,sans-serif}
+.secondary{border:1px solid #d8c49a;background:linear-gradient(120deg,#fff8e8,#f2e4c8);color:#765b2e;border-radius:15px;padding:12px 15px;font-weight:bold;font-family:Tahoma,Arial,sans-serif}
+.full{width:100%;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{border:1px solid #e7dac7;background:linear-gradient(145deg,#fffdf8,#f6eee2);border-radius:21px;padding:16px 14px;text-align:right;min-height:119px;box-shadow:0 9px 22px #3e493616;color:var(--ink);transition:transform .18s,box-shadow .18s}
+.tile:active{transform:scale(.98)}
+.tile .emoji{font-size:26px;display:block;margin-bottom:11px;filter:saturate(.78)}
+.tile strong{display:block;color:#3e5943;font-size:14px;font-family:Tahoma,Arial,sans-serif}
+.tile small{display:block;color:#898071;margin-top:6px;line-height:1.6;font-size:11px;font-family:Tahoma,Arial,sans-serif}
+.sectiontitle{font-size:19px;color:#354b3b;margin:25px 3px 11px;letter-spacing:-.3px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fbf7efed;backdrop-filter:blur(16px);border-top:1px solid #e4d8c7;padding:10px max(10px,calc((100vw - 540px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
+.nav button{border:0;background:none;color:#8a8173;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 12px;font-family:Tahoma,Arial,sans-serif}
+.nav button span{font-size:21px}.nav button.active{color:#344d3b;font-weight:bold}
+.nav button.active span{color:#b68a45}
+.page{display:none}.page.active{display:block}
+.back{border:0;background:none;color:var(--sage);font-weight:bold;padding:8px 0 16px;font-family:Tahoma,Arial,sans-serif}
+.message{font-size:19px;line-height:2.1;color:#354a3a;margin:18px 0;font-family:Tahoma,Arial,sans-serif}
+.ref{font-size:12px;color:var(--muted);font-family:Tahoma,Arial,sans-serif}
+.listitem{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Tahoma,Arial,sans-serif}
+.listitem:last-child{border:0}.listitem strong{color:var(--sage);font-size:13px}.listitem small{display:block;color:var(--muted);margin-top:5px;line-height:1.7}
+.tag{font-size:10px;background:#e9eee4;color:#405a42;padding:7px 10px;border-radius:20px;white-space:nowrap;border:1px solid #d9e1d1}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffdf8;margin:12px 0;outline-color:var(--sage);font-family:Tahoma,Arial,sans-serif}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);line-height:1.9;font-family:Tahoma,Arial,sans-serif}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#344b37;color:white;padding:11px 16px;border-radius:24px;font-size:13px;display:none;z-index:10;white-space:nowrap;font-family:Tahoma,Arial,sans-serif}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:30px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand">إليك… كل يوم <small>رسائل صغيرة تصنع فرقاً جميلاً</small></div>
+ <button class="iconbtn" aria-label="الإعدادات" onclick="showPage('settings')">⚙</button>
+</header>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">✦　مساحة يومية لك　✦</div>
+  <h1>لأنك تستحق كل الخير… دائماً</h1>
+  <p>كلمات مشجعة، أفكار لطيفة، ومفاجآت صغيرة تضيف شيئاً جميلاً إلى يومك.</p>
+  <div class="giftrow"><div class="gift">🎁</div><div class="gifttext">افتح نافذتك اليومية على فكرة جديدة…<br><b>خطوة صغيرة قد تغيّر مزاج يوم كامل.</b></div></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><h2>رسالة اليوم</h2><span class="datepill" id="todayStatus">هدية يومية</span></div>
+  <p class="muted" id="todayHint">تظهر الرسالة اليومية وفق الموعد المحدد.</p>
+  <button class="primary full" id="todayBtn" onclick="openToday()">افتح رسالة اليوم　←</button>
+  <button class="secondary full" onclick="openMessage(0,true)">معاينة الرسالة الأولى</button>
+ </div>
+ <h2 class="sectiontitle">اكتشف ما ينتظرك</h2>
+ <div class="grid">
+  <button class="tile" onclick="showCategory('تحفيز')"><span class="emoji">🌱</span><strong>رسائل تحفيزية</strong><small>دفعة أمل وثقة</small></button>
+  <button class="tile" onclick="showCategory('أدعية')"><span class="emoji">🤲</span><strong>أدعية وطمأنينة</strong><small>كلمات تبعث السكينة</small></button>
+  <button class="tile" onclick="showCategory('ألغاز')"><span class="emoji">🧩</span><strong>ألغاز وتحديات</strong><small>حرّك ذهنك واستمتع</small></button>
+  <button class="tile" onclick="showCategory('معلومات')"><span class="emoji">💡</span><strong>معلومات لطيفة</strong><small>اكتشف شيئاً جديداً</small></button>
+  <button class="tile" onclick="showCategory('ابتسامة')"><span class="emoji">☀️</span><strong>مساحة ابتسامة</strong><small>مواقف خفيفة ونكات</small></button>
+  <button class="tile" onclick="showPage('library')"><span class="emoji">📚</span><strong>مكتبة الرسائل</strong><small>استكشف المجموعة كاملة</small></button>
+ </div>
+ <div class="card"><div class="cardhead"><h2>مفاجأة صغيرة</h2><span>✨</span></div><p class="muted">ليس ضرورياً أن يكون اليوم مثالياً كي تجد فيه شيئاً يستحق الابتسام.</p></div>
+</section>
+
+<section id="messagePage" class="page">
+ <button class="back" onclick="showPage('home')">← العودة للرئيسية</button>
+ <div class="card">
+  <div class="cardhead"><span class="eyebrow" id="msgCategory">رسالة اليوم</span><span class="datepill" id="msgNumber"></span></div>
+  <div class="message" id="msgText"></div>
+  <div class="ref" id="msgExtra"></div>
+  <div class="actions" style="margin-top:22px">
+   <button class="secondary" onclick="toggleFavorite()">☆　حفظ بالمفضلة</button>
+   <button class="primary" onclick="shareMessage()">مشاركة ↗</button>
+  </div>
+ </div>
+ <p class="muted" style="text-align:center;margin-top:16px">خذ من هذه الكلمات ما ينفع يومك، وامضِ بخطوة هادئة.</p>
+</section>
+
+<section id="library" class="page">
+ <button class="back" onclick="showPage('home')">← العودة للرئيسية</button>
+ <h2 class="sectiontitle" style="margin-top:0">مكتبة الرسائل</h2>
+ <p class="muted">ثلاثون رسالة متنوعة، مرتبة لتعود إليها متى أحببت.</p>
+ <input class="search" id="search" placeholder="ابحث في الرسائل…" oninput="renderLibrary()">
+ <div id="libraryList" class="card"></div>
+</section>
+
+<section id="category" class="page">
+ <button class="back" onclick="showPage('home')">← العودة للرئيسية</button>
+ <h2 class="sectiontitle" id="categoryTitle" style="margin-top:0"></h2>
+ <div id="categoryList" class="card"></div>
+</section>
+
+<section id="favorites" class="page">
+ <h2 class="sectiontitle" style="margin-top:0">رسائلك المفضلة</h2>
+ <div id="favoriteList" class="card"></div>
+</section>
+
+<section id="about" class="page">
+ <h2 class="sectiontitle" style="margin-top:0">عن هذه الهدية</h2>
+ <div class="card"><div class="gift" style="margin:auto">🎁</div><h2 style="text-align:center;color:var(--sage);margin-top:18px">إليك… كل يوم</h2><p class="message" style="font-size:16px;text-align:center">إلى علي… بكل المودة.<br>بعض الهدايا لا تُفتح مرة واحدة، بل تُفتح كل يوم لتذكّرك أنك شخص لا يتكرر.</p><p class="muted" style="text-align:center">هدية صغيرة تحمل التشجيع والامتنان والابتسامة، دون انتظار مقابل.</p></div>
+</section>
+
+<section id="settings" class="page">
+ <h2 class="sectiontitle" style="margin-top:0">الإعدادات</h2>
+ <div class="card"><h2>نظام الرسائل</h2><p class="muted">تبدأ الرسالة الأولى عند أول فتح للتطبيق على هذا الهاتف، ثم تُفتح رسالة جديدة بعد كل 24 ساعة كاملة.</p><p class="muted">يمكنك العودة إلى الرسائل التي فُتحت سابقاً في أي وقت. الرسائل القادمة تبقى مقفلة حتى يحين موعدها.</p><button class="secondary full" onclick="openMessage(0,true)">إعادة قراءة الرسالة الأولى</button></div>
+ <div class="card"><h2>حول الخصوصية</h2><p class="muted">المفضلة محفوظة على هذا الجهاز فقط. لا تُرسل اختياراتك إلى أي جهة.</p><button class="secondary full" onclick="clearFavorites()">مسح قائمة المفضلة</button></div>
+</section>
+</div>
+
+<nav class="nav">
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+ <button data-page="library" onclick="showPage('library')"><span>▤</span>الرسائل</button>
+ <button data-page="favorites" onclick="showPage('favorites')"><span>☆</span>المفضلة</button>
+ <button data-page="about" onclick="showPage('about')"><span>🎁</span>عن الهدية</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const messages = [
+{c:"تحفيز",t:"لا يلزم أن تنجز كل شيء اليوم. اختر خطوة واحدة مهمة، وامنحها انتباهك؛ فالإنجاز الكبير يبدأ غالباً بخطوة هادئة."},
+{c:"أدعية",t:"اللهم يسّر له الخير حيث كان، وافتح له أبواب التوفيق والرزق، واملأ قلبه طمأنينة ورضاً."},
+{c:"ألغاز",t:"ما الشيء الذي كلما أخذت منه كَبُر؟",x:"فكّر قليلاً… الجواب: الحفرة."},
+{c:"معلومات",t:"الأخطبوط لديه ثلاثة قلوب، ودمه يميل إلى اللون الأزرق بسبب بروتين يحمل الأكسجين ويحتوي على النحاس."},
+{c:"ابتسامة",t:"قررتُ أن أبدأ يومي بنشاط… فبدأتُ بتحديد اليوم المناسب لذلك! 😄"},
+{c:"تحفيز",t:"لا تقارن بدايتك بمنتصف طريق شخص آخر. لكل إنسان توقيته وظروفه وخطواته الخاصة."},
+{c:"أدعية",t:"اللهم اجعل القادم أجمل، واكتب له من الأقدار أطيبها، ومن الأرزاق أوسعها، ومن الراحة أكملها."},
+{c:"ألغاز",t:"له أسنان كثيرة، لكنه لا يعض. ما هو؟",x:"الجواب: المشط."},
+{c:"معلومات",t:"العسل الطبيعي يمكن أن يبقى صالحاً لفترات طويلة جداً إذا حُفظ بعيداً عن الرطوبة والتلوث."},
+{c:"تحفيز",t:"قد لا تلاحظ تطورك كل يوم، لكن الاستمرار يصنع فرقاً تراكمياً. لا تستهِن بما تفعله اليوم."},
+{c:"ابتسامة",t:"قال المنبّه: حان وقت الاستيقاظ. قلت له: شكراً على المعلومة، سأدرس الموضوع لاحقاً!"},
+{c:"أدعية",t:"اللهم احفظه بعينك التي لا تنام، وبارك له في صحته وعمله ووقته، واصرف عنه كل سوء."},
+{c:"ألغاز",t:"ما الشيء الذي يكتب ولا يقرأ؟",x:"الجواب: القلم."},
+{c:"معلومات",t:"النباتات لا تحتاج إلى ضوء الشمس بالطريقة نفسها؛ فلكل نوع احتياجات ضوئية تناسب بيئته."},
+{c:"تحفيز",t:"القوة ليست أن تكون متماسكاً طوال الوقت؛ القوة أيضاً أن تعرف متى ترتاح، ثم تعود من جديد."},
+{c:"ابتسامة",t:"أجمل خطة إنتاجية: أن تنجز ما عليك، ثم تكافئ نفسك بفنجان قهوة دون تأنيب ضمير."},
+{c:"أدعية",t:"رب اشرح له صدره، ويسّر أمره، ووفّقه لما تحب وترضى، واجعل له في كل ضيق مخرجاً."},
+{c:"ألغاز",t:"ما الشيء الذي له رقبة وليس له رأس؟",x:"الجواب: الزجاجة."},
+{c:"معلومات",t:"المشي المنتظم يساعد كثيراً من الناس على تحسين المزاج والتركيز، حتى لو كانت الجولة قصيرة."},
+{c:"تحفيز",t:"لا تجعل خطأً واحداً يلغي كل ما تعلمته. صحّح المسار، واستفد من التجربة، وتابع."},
+{c:"ابتسامة",t:"إذا كان اليوم طويلاً، تذكّر: حتى قائمة المهام تحتاج أحياناً إلى إجازة!"},
+{c:"أدعية",t:"اللهم ارزقه راحة البال، ونقاء القلب، وسعة الرزق، وصحبة الخير، وحسن التوكل عليك."},
+{c:"ألغاز",t:"ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟",x:"الجواب: الصدى."},
+{c:"معلومات",t:"النحل يتواصل مع أفراد خليته بحركات دقيقة تُعرف برقصة الاهتزاز، تساعدها على معرفة اتجاه الغذاء."},
+{c:"تحفيز",t:"يكفي اليوم أن تكون أفضل قليلاً من الأمس، لا نسخة مثالية من أحد."},
+{c:"ابتسامة",t:"ابتسم؛ ربما لا يحلّ ذلك كل المشكلات، لكنه يجعل مواجهتها ألطف قليلاً."},
+{c:"أدعية",t:"اللهم اجعل له نصيباً من كل خير، واصرف عنه كل شر، وبارك له فيما أعطيته."},
+{c:"ألغاز",t:"ما الشيء الذي كلما زاد نقص؟",x:"الجواب: العمر المتبقي."},
+{c:"معلومات",t:"الأشجار تساعد على تلطيف الجو وتوفير الظل، كما تشكل موائل مهمة لكائنات كثيرة."},
+{c:"تحفيز",t:"تذكّر ما تجاوزته من صعوبات. لديك من الخبرة والقوة أكثر مما قد يخبرك به يوم متعب."}
+];
+// يبدأ العدّ عند أول تشغيل فعلي على هذا الجهاز، ولا يعتمد على تاريخ ثابت.
+const START_KEY = "elyak_first_open_v1";
+let startAt = Number(localStorage.getItem(START_KEY));
+if (!Number.isFinite(startAt) || startAt <= 0) {
+ startAt = Date.now();
+ localStorage.setItem(START_KEY, String(startAt));
+}
+let currentIndex=0, previewMode=false;
+const favorites = new Set(JSON.parse(localStorage.getItem("elyak_favorites")||"[]"));
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="library")renderLibrary(); if(id==="favorites")renderFavorites();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function availableCount(){
+ const now=new Date(); if(now<startAt)return 0;
+ return Math.min(messages.length,Math.floor((now-startAt)/86400000)+1);
+}
+function updateHome(){
+ const n=availableCount(), status=document.getElementById("todayStatus"),hint=document.getElementById("todayHint"),btn=document.getElementById("todayBtn");
+ if(n===0){status.textContent="قريباً";hint.textContent="تبدأ الرسائل اليومية في 20 ديسمبر 2026 عند الساعة 08:00 صباحاً.";btn.textContent="لم يحن موعد الرسالة بعد";btn.disabled=true;btn.style.opacity=".55"}
+ else{status.textContent=`الرسالة ${n} من ${messages.length}`;hint.textContent="رسالة جديدة جاهزة لك اليوم.";btn.textContent="افتح رسالة اليوم　←";btn.disabled=false;btn.style.opacity="1"}
+}
+function openMessage(i,preview=false){
+ if(i >= availableCount()){
+  toast("هذه الرسالة لم يحن موعدها بعد. عد بعد اكتمال 24 ساعة.");
+  return;
+ }
+ currentIndex=i;previewMode=preview;
+ document.getElementById("msgCategory").textContent=messages[i].c+(preview?" · معاينة":"");
+ document.getElementById("msgNumber").textContent=`رسالة ${i+1} / ${messages.length}`;
+ document.getElementById("msgText").textContent=messages[i].t;
+ document.getElementById("msgExtra").textContent=messages[i].x||"";
+ document.querySelector('[onclick="toggleFavorite()"]').textContent=favorites.has(i)?"★　إزالة من المفضلة":"☆　حفظ بالمفضلة";
+ showPage("messagePage");
+}
+function openToday(){const n=availableCount();if(n>0)openMessage(n-1,false)}
+function itemHTML(i){
+ const unlocked = i < availableCount();
+ return `<div class="listitem"><div><strong>${messages[i].c} · الرسالة ${i+1}</strong><small>${unlocked ? messages[i].t.slice(0,62)+(messages[i].t.length>62?"…":"") : "تُفتح بعد اكتمال 24 ساعة من الرسالة السابقة."}</small></div>${unlocked ? `<button class="tag" onclick="openMessage(${i},true)">قراءة</button>` : `<span class="tag">🔒 مقفلة</span>`}</div>`;
+}
+function renderLibrary(){
+ const q=(document.getElementById("search")?.value||"").trim();
+ const ids=messages.map((m,i)=>i).filter(i=>!q||messages[i].t.includes(q)||messages[i].c.includes(q));
+ document.getElementById("libraryList").innerHTML=ids.map(itemHTML).join("")||'<div class="empty">لا توجد نتائج مطابقة.</div>';
+}
+function showCategory(c){
+ document.getElementById("categoryTitle").textContent=c;
+ const ids=messages.map((m,i)=>i).filter(i=>messages[i].c===c);
+ document.getElementById("categoryList").innerHTML=ids.map(itemHTML).join("");
+ showPage("category");
+}
+function renderFavorites(){
+ const ids=[...favorites].sort((a,b)=>a-b);
+ document.getElementById("favoriteList").innerHTML=ids.length?ids.map(itemHTML).join(""):'<div class="empty">لم تحفظ أي رسالة بعد.<br>يمكنك إضافة ما يعجبك من داخل الرسالة.</div>';
+}
+function toggleFavorite(){
+ if(favorites.has(currentIndex))favorites.delete(currentIndex);else favorites.add(currentIndex);
+ localStorage.setItem("elyak_favorites",JSON.stringify([...favorites]));
+ document.querySelector('[onclick="toggleFavorite()"]').textContent=favorites.has(currentIndex)?"★　إزالة من المفضلة":"☆　حفظ بالمفضلة";
+ toast(favorites.has(currentIndex)?"أُضيفت إلى المفضلة":"أُزيلت من المفضلة");
+}
+function clearFavorites(){favorites.clear();localStorage.setItem("elyak_favorites","[]");renderFavorites();toast("تم مسح المفضلة من هذا الجهاز")}
+function shareMessage(){
+ const text=messages[currentIndex].t;
+ if(navigator.share)navigator.share({title:"إليك… كل يوم",text}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast("نُسخت الرسالة"));
+ else toast("يمكنك تحديد الرسالة ونسخها");
+}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2200)}
+updateHome();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
+</script>
+</body></html>
